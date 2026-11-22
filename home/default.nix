@@ -10,6 +10,7 @@
     ./vim.nix
     ./claude.nix
     ./thunderbird.nix
+    ./steam-tv.nix
   ];
 
   home.username = user;

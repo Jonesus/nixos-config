@@ -121,6 +121,18 @@ window-rule {
     open-floating true
 }
 
+// Steam Big Picture at 16:9 1080p, so Remote Play to the Frame TV streams a
+// full TV-shaped picture instead of whatever column size it was tiled to.
+window-rule {
+    match app-id="^steam$" title="^Steam Big Picture Mode$"
+    // steam-tv (home/steam-tv.nix): nested gamescope's output follows its
+    // window size, and that output is what streams to the TV.
+    match app-id="^gamescope$"
+    open-floating true
+    default-column-width { fixed 1920; }
+    default-window-height { fixed 1080; }
+}
+
 binds {
     // Hotkey overlay. Super+M is the easy one on the Corne (no layers);
     // Super+? is for the laptop keyboard (on the fi layout ? is Shift+Plus,

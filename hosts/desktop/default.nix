@@ -17,6 +17,7 @@
   networking.hostName = "desktop";
 
   programs.steam.enable = true;
+  programs.steam.remotePlay.openFirewall = true; # Steam Link (e.g. the Frame TV) on the LAN
   hardware.steam-hardware.enable = true;
   # For games that still misbehave under niri, set the Steam launch option
   # `gamescope -W 5120 -H 1440 -w 2560 -h 1440 -- %command%`: the game gets
