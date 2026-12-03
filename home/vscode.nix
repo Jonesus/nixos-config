@@ -6,6 +6,7 @@
     enable = true;
     package = pkgs.vscode;
     profiles.default.extensions = with pkgs.vscode-extensions; [
+      anthropic.claude-code
       jnoortheen.nix-ide
       mkhl.direnv
       rust-lang.rust-analyzer
