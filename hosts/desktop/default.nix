@@ -12,6 +12,7 @@
     ../../modules/nixos/nvidia.nix
     ../../modules/nixos/apps.nix
     ../../modules/nixos/home-manager.nix
+    ../../modules/nixos/sunshine.nix
   ];
 
   networking.hostName = "desktop";
