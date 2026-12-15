@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [
     inputs.nixos-hardware.nixosModules.lenovo-thinkpad-x13-amd
@@ -13,6 +13,8 @@
   ];
 
   networking.hostName = "x13";
+
+  environment.systemPackages = [ (pkgs.callPackage ../../pkgs/qupath.nix { }) ];
 
   # Set once at install time; don't bump it on upgrades.
   system.stateVersion = "26.05";
