@@ -40,3 +40,12 @@ window-rule {
     open-floating true
     open-focused true
 }
+
+// GrooveAuthor (chart editor) remembers being maximized, which on the
+// ultrawide is all 5120 px. Open it as a half-screen 16:9 column instead.
+window-rule {
+    match app-id=r#"^\.?GrooveAuthor(-wrapped)?$"#
+    open-maximized false
+    open-fullscreen false
+    default-column-width { fixed 2560; }
+}

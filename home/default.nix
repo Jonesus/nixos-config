@@ -1,4 +1,4 @@
-{ lib, pkgs, user, ... }:
+{ lib, pkgs, user, hostname, ... }:
 {
   imports = [
     ./shell.nix
@@ -30,6 +30,9 @@
     uv
     gnumake
     loupe
+  ]
+  ++ lib.optionals (hostname == "desktop") [
+    grooveauthor # StepMania/ITGmania chart editor
   ];
 
   home.pointerCursor = {
