@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, user, ... }:
 # Sunshine game streaming (for Moonlight on the Frame TV), on a virtual display.
 #
 # niri can't create virtual outputs, and KMS capture would grab the ultrawide.
@@ -37,7 +37,7 @@ let
     default_border none
     # Sunshine's NVENC path dlopens libcuda from the driver. When Sunshine
     # exits, take the headless display down with it so systemd restarts both.
-    exec env LD_LIBRARY_PATH=/run/opengl-driver/lib ${lib.getExe cfg.package} ${sunshineConf}; swaymsg exit
+    exec env LD_LIBRARY_PATH=/run/opengl-driver/lib ${lib.getExe cfg.package} ${sunshineConf}; ${pkgs.sway}/bin/swaymsg exit
   '';
 
   sunshineHeadless = pkgs.writeShellScript "sunshine-headless" ''
@@ -75,5 +75,35 @@ in
     ];
   };
 
-  systemd.user.services.sunshine.serviceConfig.ExecStart = lib.mkForce "${sunshineHeadless}";
+  systemd.user.services.sunshine.serviceConfig = {
+    ExecStart = lib.mkForce "${sunshineHeadless}";
+    # Quitting from the tray icon exits cleanly; bring it straight back.
+    Restart = lib.mkForce "always";
+  };
+
+  # The package's launcher entries start a second Sunshine inside niri, which
+  # streams the real ultrawide. Make "Sunshine" (re)start the service and open
+  # its web UI instead, and hide the others.
+  home-manager.users.${user}.xdg.desktopEntries = {
+    "dev.lizardbyte.app.Sunshine" = {
+      name = "Sunshine";
+      comment = "Restart the game-streaming service and open its settings";
+      icon = "dev.lizardbyte.app.Sunshine";
+      exec = toString (
+        pkgs.writeShellScript "sunshine-open" ''
+          systemctl --user restart sunshine
+          sleep 3
+          exec ${pkgs.xdg-utils}/bin/xdg-open https://localhost:47990
+        ''
+      );
+    };
+    "dev.lizardbyte.app.Sunshine.terminal" = {
+      name = "Sunshine";
+      noDisplay = true;
+    };
+    "dev.lizardbyte.app.Sunshine.kwin" = {
+      name = "Sunshine (KWin)";
+      noDisplay = true;
+    };
+  };
 }
